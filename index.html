@@ -8,12 +8,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@300..700&display=swap"
+        rel="stylesheet">
 
     <!-- Glide CSS -->
-    <!-- Required Core Stylesheet -->
     <link rel="stylesheet" href="node_modules/@glidejs/glide/dist/css/glide.core.min.css">
-    <!-- Optional Theme Stylesheet -->
     <link rel="stylesheet" href="node_modules/@glidejs/glide/dist/css/glide.theme.min.css">
 
     <!-- AOS CSS -->
@@ -22,301 +22,9 @@
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Quicksand", sans-serif;
-            font-optical-sizing: auto;
-            font-weight: 100;
-            font-style: normal;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
-        }
-
-        /* Animated Gradient Hero */
-        #gradient-hero {
-            position: relative;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            overflow: hidden;
-        }
-
-        #gradient-canvas {
-            position: absolute;
-            display: block;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            padding: 1rem;
-            max-width: 800px;
-            background-color: transparent;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-content p {
-            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-            margin-bottom: 2rem;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            backdrop-filter: blur(10px);
-            border: 2px solid white;
-            transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-            background: white;
-            color: #0077be;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Section Styles */
-        section {
-            padding: 6rem 1rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 1rem;
-            text-align: center;
-            color: #0077be;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            color: #666;
-            margin-bottom: 3rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Glide Carousel */
-        .destinations-carousel {
-            margin-top: 3rem;
-        }
-
-        .glide__slide {
-            display: flex;
-            justify-content: center;
-        }
-
-        .destination-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            max-width: 400px;
-            width: 100%;
-            margin: 2rem 1rem;
-        }
-
-        .destination-card img {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            margin-top: 1px;
-            margin-bottom: 1px;
-        }
-
-        .destination-info {
-            padding: 1.5rem;
-        }
-
-        .destination-info h3 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            color: #0077be;
-        }
-
-        .destination-info p.info {
-            color: #666;
-            margin-bottom: 1rem;
-            height: 60px;
-        }
-
-        .destination-info p.price {
-            color: #666;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        /* Features Grid */
-        .features-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0;
-        }
-
-        .feature-card {
-            color: black;
-            display: flex;
-            align-items: center;
-            aspect-ratio: 3/2;
-        }
-
-        .feature-text {
-            padding: 3rem;
-        }
-
-        .feature-text h3 {
-            font-size: 2.5rem;
-            font-weight: 50;
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-text p {
-            font-size: 1.5rem;
-            color: gray;
-        }
-
-        .feature-image {
-            height: 100%;
-            width: 100%;
-        }
-
-        .feature-image img {
-            height: 100%;
-            width: 100%;
-            object-fit: fill;
-        }
-
-        /* Map Section */
-        #map-section {
-            background: #f8f9fa;
-        }
-
-        #map {
-            height: 500px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            margin-top: 2rem;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .testimonial-card {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-
-        .testimonial-author {
-            font-weight: bold;
-            text-align: right;
-        }
-
-        /* Footer */
-        footer {
-            background: #1a1a1a;
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-        }
-
-        /* Glide Navigation Customization */
-        .glide__arrow {
-            background: #0077be;
-            border: none;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .glide__arrow:hover {
-            background: #0077be;
-            color: white;
-            transform: scale(1.1);
-        }
-
-        .glide__bullets {
-            bottom: -3rem;
-        }
-
-        .glide__bullet--active {
-            background: #0077be;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            section {
-                padding: 3rem 1rem;
-            }
-
-            #map {
-                height: 350px;
-            }
-
-            .destination-card {
-                margin: 0 0.5rem;
-            }
-        }
-    </style>
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+        
 </head>
 
 <body>
@@ -325,7 +33,7 @@
         <canvas id="gradient-canvas"></canvas>
         <div class="hero-content">
             <h1 data-aos="fade-up">Discover Paradise Islands</h1>
-            <p data-aos="fade-up" data-aos-delay="200">Escape to pristine beaches, crystal-clear waters, and
+            <p data-aos="fade-up" data-aos-delay="200">Escape to pristine beaches, crystal clear waters, and
                 unforgettable adventures</p>
             <a href="#destinations" class="cta-button" data-aos="fade-up" data-aos-delay="400">Explore Destinations</a>
         </div>
@@ -413,7 +121,6 @@
         </div>
     </section>
 
-    <!-- Features Section with AOS -->
     <section id="features">
         <div class="container">
             <h2 data-aos="fade-up">Why Choose Paradise Islands</h2>
@@ -421,51 +128,51 @@
                 and unforgettable</p>
 
             <div class="features-grid">
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card feature-image-card" data-pair="1" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-image">
-                        <img src="/public/airport_lounge.png" />
+                        <img src="/public/airport_lounge.png" alt="Airport lounge" />
                     </div>
                 </div>
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card feature-text-card" data-pair="1" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-text">
                         <h3>All-Inclusive Packages</h3>
                         <p>Everything you need in one convenient booking</p>
                     </div>
                 </div>
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="feature-card feature-text-card" data-pair="2" data-aos="fade-up" data-aos-delay="200">
                     <div class="feature-text">
                         <h3>Luxury Accommodations</h3>
                         <p>5-star resorts and boutique hotels</p>
                     </div>
                 </div>
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card feature-image-card" data-pair="2" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-image">
-                        <img src="/public/luxury_hotels.webp" />
+                        <img src="/public/luxury_hotels.webp" alt="Luxury hotels" />
                     </div>
                 </div>
 
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card feature-image-card" data-pair="3" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-image">
-                        <img src="/public/adventure.jpg" />
+                        <img src="/public/adventure.jpg" alt="Adventure activities" />
                     </div>
                 </div>
-
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card feature-text-card" data-pair="3" data-aos="fade-up" data-aos-delay="300">
                     <div class="feature-text">
                         <h3>Adventure Activities</h3>
                         <p>Snorkeling, diving, and island tours</p>
                     </div>
                 </div>
 
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card feature-text-card" data-pair="4" data-aos="fade-up" data-aos-delay="400">
                     <div class="feature-text">
                         <h3>VIP Treatment</h3>
                         <p>Personal concierge and priority service</p>
                     </div>
                 </div>
-                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card feature-image-card" data-pair="4" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-image">
-                        <img src="/public/concierge.jpg" />
+                        <img src="/public/concierge.jpg" alt="VIP concierge" />
                     </div>
                 </div>
             </div>
@@ -501,86 +208,9 @@
     <!-- Granim.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/granim/2.0.0/granim.min.js"></script>
 
-    <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 1000,
-            once: true,
-            offset: 100
-        });
-    </script>
-
-    <script>
-        // Initialize Glide Carousel
-        new Glide('.glide', {
-            type: 'carousel',
-            startAt: 0,
-            perView: 3,
-            gap: 30,
-            autoplay: 4000,
-            hoverpause: true,
-            breakpoints: {
-                1024: {
-                    perView: 2
-                },
-                768: {
-                    perView: 1
-                }
-            }
-        }).mount();
-    </script>
-
-    <script>
-        // Initialize Granim.js for animated gradient
-        var granimInstance = new Granim({
-            element: '#gradient-canvas',
-            direction: 'left-right',
-            isPausedWhenNotInView: true,
-            states: {
-                "default-state": {
-                    gradients: [
-                        ['#0077be', '#00a8e8'],
-                        ['#00a8e8', '#007ea7'],
-                        ['#007ea7', '#003459'],
-                        ['#003459', '#0077be']
-                    ],
-                    transitionSpeed: 5000
-                }
-            }
-        });
-    </script>
-
-    <script>
-        // Initialize Leaflet Map
-        var map = L.map('map').setView([0, 100], 2);
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors',
-            maxZoom: 18
-        }).addTo(map);
-
-        // Add markers for destinations
-        var destinations = [
-            { name: 'Maldives', coords: [3.2028, 73.2207], price: '$2,499' },
-            { name: 'Bali, Indonesia', coords: [-8.3405, 115.0920], price: '$1,799' },
-            { name: 'Seychelles', coords: [-4.6796, 55.4920], price: '$3,299' },
-            { name: 'Bora Bora', coords: [-16.5004, -151.7415], price: '$4,199' },
-            { name: 'Santorini, Greece', coords: [36.3932, 25.4615], price: '$2,199' }
-        ];
-
-        destinations.forEach(function (dest) {
-            var marker = L.marker(dest.coords).addTo(map);
-            marker.bindPopup('<b>' + dest.name + '</b><br>From ' + dest.price + '/person');
-        });
-
-        // Smooth scroll for CTA button
-        document.querySelector('.cta-button').addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector('#destinations').scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    </script>
+     <!-- index.js -->
+    <script src="index.js"></script>
+        
 </body>
 
 </html>
